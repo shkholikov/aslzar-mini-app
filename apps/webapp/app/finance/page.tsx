@@ -21,7 +21,7 @@ export default function FinancePage() {
 	const failed = !loading && !data && Boolean(error);
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Moliyaviy" description="Moliyaviy faoliyatingiz va shartnomalaringiz" iconImage="/icons/briefcase.webp" />
 			<div>
 				{loading ? (

@@ -98,7 +98,7 @@ export default function ReferralPage() {
 	}, [preparedMessageId, tg]);
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Referal" description="Sizning referal ma'lumotlaringiz" iconImage="/icons/user.webp" />
 
 			{loading ? (

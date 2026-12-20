@@ -177,7 +177,10 @@ export interface UserDocument extends Document {
 			inn?: string | null;
 			phone?: string;
 			passport?: string | null;
+			/** Cashback earned on payments. */
 			bonusOstatok?: number;
+			/** Bonus earned through referrals; 1C sends it separately since December 2026. */
+			RefbonusOstatok?: number;
 			status?: boolean;
 			bonusInfo?: {
 				nachislenie: number;

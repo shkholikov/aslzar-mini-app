@@ -18,7 +18,7 @@ export default function CatalogError({ error, reset }: { error: Error & { digest
 	}, [error]);
 
 	return (
-		<div className="pt-16 px-4">
+		<div className="pt-3 px-4">
 			<CatalogState kind="error" onAction={reset} />
 		</div>
 	);

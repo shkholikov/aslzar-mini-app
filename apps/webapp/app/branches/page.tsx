@@ -118,7 +118,7 @@ export default function BranchesPage() {
 	}
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Filiallar" description="Filiallar va manzillar ro'yhati" iconImage="/icons/location.webp" />
 			{loading ? (
 				<SectionCard iconImage="/icons/bank.webp" title="Bizning Filiallar" bare>

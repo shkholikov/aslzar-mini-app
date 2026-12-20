@@ -185,7 +185,7 @@ export default function RegisterPage() {
 
 	if (userLoading && step === "share_phone") {
 		return (
-			<div className="pt-12">
+			<div className="pt-3">
 				<Header title="Ro'yxatdan o'tish" description="ASLZAR platformasida ro'yxatdan o'ting" iconImage="/icons/paper.webp" />
 				<SectionCard iconImage="/icons/user.webp" title="Ro'yxatdan o'tish">
 					<Skeleton className="h-3 w-full mb-1" />
@@ -197,7 +197,7 @@ export default function RegisterPage() {
 	}
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header
 				title="Ro'yxatdan o'tish"
 				description="ASLZAR platformasida ro'yxatdan o'ting va mijozimizga aylaning"

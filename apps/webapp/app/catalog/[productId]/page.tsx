@@ -79,7 +79,7 @@ export default function ProductPage() {
 	// would tell a customer their saved link is dead when it is fine.
 	if (failure) {
 		return (
-			<div className="pt-16 px-4">
+			<div className="pt-3 px-4">
 				<CatalogState kind={failure} onAction={retry} />
 			</div>
 		);
@@ -376,7 +376,7 @@ function ProductSkeleton() {
 
 function Empty({ title, description }: { title: string; description: string }) {
 	return (
-		<div className="pt-16 px-4">
+		<div className="pt-3 px-4">
 			<Item variant="outline" className="flex-col gap-3 py-10 rounded-4xl border-dashed text-center">
 				<ItemMedia className="size-20 opacity-40 relative">
 					<Image src="/icons/ring.webp" alt="" fill className="object-contain" />

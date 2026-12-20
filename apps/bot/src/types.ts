@@ -71,7 +71,10 @@ export interface I1CUserData {
 	inn: string | null;
 	phone: string;
 	passport: string | null;
+	/** Cashback earned on payments. */
 	bonusOstatok: number;
+	/** Bonus earned through referrals; 1C sends it separately since December 2026. Absent in older cached sessions. */
+	RefbonusOstatok?: number;
 	bonusInfo: {
 		nachislenie: number;
 		spisanie: number;
