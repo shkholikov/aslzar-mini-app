@@ -259,7 +259,8 @@ export function UserProfile({ userKey }: { userKey: string }) {
 				<Card title="1C ma'lumotlari">
 					<Row label="Client ID" value={oneC?.clientId || "-"} />
 					<Row label="Daraja" value={oneC?.bonusInfo?.uroven || "-"} />
-					<Row label="Bonus qoldig'i" value={typeof oneC?.bonusOstatok === "number" ? som(oneC.bonusOstatok) : "-"} />
+					<Row label="Keshbek qoldig'i" value={typeof oneC?.bonusOstatok === "number" ? som(oneC.bonusOstatok) : "-"} />
+					<Row label="Referal bonus qoldig'i" value={typeof oneC?.RefbonusOstatok === "number" ? som(oneC.RefbonusOstatok) : "-"} />
 					<Row label="Aylanma" value={typeof oneC?.bonusInfo?.oborot === "number" ? som(oneC.bonusInfo.oborot) : "-"} />
 					<Row label="Status" value={oneC?.status === true ? "Aktiv" : oneC?.status === false ? "Aktiv emas" : "-"} />
 					<Row label="Xarid qilgan" value={oneC?.contractFirst === true ? "Ha" : "Yo'q"} />

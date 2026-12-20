@@ -12,7 +12,7 @@ export default function BonusLevelsPage() {
 	useTelegramBackButton();
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Bonus darajalari" description="Silver, Gold va Diamond darajalari shartlari" iconImage="/icons/crown.webp" />
 			<BonusPrograms />
 		</div>

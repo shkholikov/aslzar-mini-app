@@ -28,7 +28,7 @@ export default function OtherPage() {
 		[tgUser?.first_name, tgUser?.last_name].filter(Boolean).join(" ");
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Boshqa" description="Platformadagi boshqa imkoniyatlar" iconImage="/icons/box.webp" />
 
 			<ListCard

@@ -148,7 +148,8 @@ async function computeStateAggregates(db: Db): Promise<StateAggregates> {
 					inactiveStatus: [{ $match: { "value.user1CData.status": false } }, { $count: "n" }],
 					channelMembers: [{ $match: { "value.isChannelMember": true } }, { $count: "n" }],
 					referred: [{ $match: { "value.referredByEmployeeCode": { $type: "string" } } }, { $count: "n" }],
-					money: [{ $group: { _id: null, bonusLiability: { $sum: money("bonusOstatok") } } }],
+					// Cashback plus referral bonus: 1C split the balance in two, and both are owed to customers.
+					money: [{ $group: { _id: null, bonusLiability: { $sum: { $add: [money("bonusOstatok"), money("RefbonusOstatok")] } } } }],
 					tiers: [{ $group: { _id: "$value.user1CData.bonusInfo.uroven", n: { $sum: 1 } } }]
 				}
 			}

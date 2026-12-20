@@ -9,7 +9,7 @@ import { useUser } from "@/hooks/useUser";
 import { useTelegram } from "@/hooks/useTelegram";
 import { cn } from "@/lib/utils";
 import { GLASS_CARD } from "@/lib/styles";
-import { formatSom } from "@/lib/format";
+import { bonusBalances, bonusLabel } from "@/lib/bonus";
 
 /** Avatar ring per 1C level; an unknown level keeps the neutral border. */
 const TIER_RING: Record<string, string> = {
@@ -112,7 +112,10 @@ export function Profile() {
 	);
 }
 
-/** Daraja (1C level), contracts and bonus as three cards (the pre-2.22 design). Shared by the home header and /profile. */
+/**
+ * Daraja (1C level), contracts, cashback and referral bonus as a 2×2 grid of cards.
+ * Shared by the home header and /profile.
+ */
 export function ProfileStats({ className }: { className?: string }) {
 	const tg = useTelegram();
 	const router = useRouter();
@@ -121,7 +124,7 @@ export function ProfileStats({ className }: { className?: string }) {
 	const verified = data?.code === 0;
 	const uroven = verified ? (data.bonusInfo?.uroven ?? null) : null;
 	const contracts = verified ? (data.contract?.ids?.length ?? 0) : 0;
-	const bonus = verified ? (data.bonusOstatok ?? 0) : 0;
+	const { cashback, referral } = bonusBalances(verified ? data : null);
 
 	const go = (path: string) => {
 		tg?.HapticFeedback?.impactOccurred("medium");
@@ -131,7 +134,7 @@ export function ProfileStats({ className }: { className?: string }) {
 	// Stats exist only for ASLZAR customers; unregistered users get RegisterPromptCard instead.
 	if (!loading && !verified) return null;
 	return (
-		<div className={cn("grid grid-cols-3 gap-2 w-full", className)}>
+		<div className={cn("grid grid-cols-2 gap-2 w-full", className)}>
 			<StatCard icon="/icons/crown.webp" label="Daraja" loading={loading} skeletonClassName="w-14" value={uroven ?? "—"} />
 			<StatCard
 				icon="/icons/contract.webp"
@@ -143,10 +146,18 @@ export function ProfileStats({ className }: { className?: string }) {
 			/>
 			<StatCard
 				icon="/icons/bonus.webp"
-				label="Bonus"
+				label="Keshbek"
 				loading={loading}
 				skeletonClassName="w-20"
-				value={`${formatSom(bonus)} so'm`}
+				value={bonusLabel(cashback)}
+				onClick={() => go("/finance")}
+			/>
+			<StatCard
+				icon="/icons/oxup.webp"
+				label="Referal bonus"
+				loading={loading}
+				skeletonClassName="w-20"
+				value={bonusLabel(referral)}
 				onClick={() => go("/referral")}
 			/>
 		</div>

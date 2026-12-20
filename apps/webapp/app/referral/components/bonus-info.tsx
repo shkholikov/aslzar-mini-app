@@ -3,6 +3,7 @@
 import { SectionCard } from "@/components/common/section-card";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import { bonusBalances, bonusLabel } from "@/lib/bonus";
 
 interface BonusInfoProps {
 	data?: {
@@ -11,6 +12,7 @@ interface BonusInfoProps {
 			uroven?: string;
 		};
 		bonusOstatok?: number;
+		RefbonusOstatok?: number;
 		referalCount?: number;
 		referralLimit?: number;
 	};
@@ -33,7 +35,7 @@ export function BonusInfo({ data }: BonusInfoProps) {
 	if (!data || data.code !== 0 || !data.bonusInfo) return null;
 
 	const level = data.bonusInfo.uroven || "N/A";
-	const remainingBonus = data.bonusOstatok || 0;
+	const { referral } = bonusBalances(data);
 	const referralsUsed = data.referalCount ?? 0;
 	const referralLimit = data.referralLimit;
 
@@ -41,7 +43,7 @@ export function BonusInfo({ data }: BonusInfoProps) {
 		<SectionCard iconImage="/icons/oxup.webp" title="Bonus ma'lumotlari" bare>
 			<div className="flex gap-2">
 				<Tile icon="/icons/crown.webp" label="Level" value={level} />
-				<Tile icon="/icons/bonus.webp" label="Bonus" value={`${remainingBonus.toLocaleString("uz-UZ")} so'm`} />
+				<Tile icon="/icons/bonus.webp" label="Referal bonus" value={bonusLabel(referral)} />
 				{typeof referralLimit === "number" && (
 					<Tile icon="/icons/star-folder.webp" label="Takliflar" value={`${referralsUsed} / ${referralLimit}`} />
 				)}

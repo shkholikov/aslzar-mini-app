@@ -34,7 +34,7 @@ export default function ProfilePage() {
 
 	return (
 		// gap-3 on top of each section's my-2: the page stacks 6 sections, and 16px between them read as one block.
-		<div className="pt-12 flex flex-col gap-3">
+		<div className="pt-3 flex flex-col gap-3">
 			<ProfileHero data={verified ? data : null} loading={loading || failed} />
 
 			{/* Shows its own skeletons while loading and nothing for non-customers. */}

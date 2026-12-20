@@ -8,7 +8,7 @@ export default function SuggestionsPage() {
 	useTelegramBackButton();
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header
 				title="Taklif va shikoyatlar"
 				description="Taklif yoki shikoyatlaringizni yuborish sahifasi"

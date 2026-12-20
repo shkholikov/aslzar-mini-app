@@ -30,7 +30,7 @@ export default function HomePage() {
 	}, [tg, pathname, router]);
 
 	return (
-		<main className="flex flex-col items-center min-h-screen pt-12">
+		<main className="flex flex-col items-center min-h-screen pt-3">
 			<>
 				<Profile />
 				<div className="w-full overflow-hidden">

@@ -10,6 +10,23 @@ Every committed or deployed change bumps that version and adds an entry here.
 
 ## [Unreleased]
 
+## [2.25.0] - 2026-12-20
+
+### Added
+
+- Mini App home and profile show cashback and referral bonus as two separate cards (Keshbek, Referal bonus) next to Daraja and Shartnoma, in a 2×2 grid. 1C now sends the referral bonus in its own field (`RefbonusOstatok`), separate from cashback (`bonusOstatok`). Keshbek opens Moliya, Referal bonus opens Referal.
+- Admin user profile shows two rows, "Keshbek qoldig'i" and "Referal bonus qoldig'i", instead of one "Bonus qoldig'i".
+
+### Changed
+
+- Referal page tile "Bonus" is now "Referal bonus" and shows the referral balance; Moliya tile "Bonuslar" is now "Keshbek" and shows cashback.
+- Admin dashboard bonus liability counts cashback and referral bonus together.
+
+### Fixed
+
+- Customers whose bonus came from referrals saw 0 so'm: the app read only `bonusOstatok`, which 1C now uses for cashback alone.
+- Empty band at the top of Mini App pages in Telegram full screen. Pages added 48px (catalog item 64px) on top of the space already kept for the phone notch and Telegram's buttons; they now add 12px, like the catalog.
+
 ## [2.24.6] - 2026-11-20
 
 ### Fixed

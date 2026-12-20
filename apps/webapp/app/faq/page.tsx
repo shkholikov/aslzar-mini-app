@@ -34,7 +34,7 @@ export default function FaqPage() {
 	useTelegramBackButton();
 
 	return (
-		<div className="pt-12">
+		<div className="pt-3">
 			<Header title="Savollar" description="Ko'p so'raladigan savollar" iconImage="/icons/faq.webp" />
 			<div className="mx-2 my-2 border-2 backdrop-blur-[10px] rounded-4xl bg-muted/50 bg-transparent p-4 shadow-md">
 				<FAQ items={faqItems} />

@@ -2,6 +2,7 @@ import { GLASS_CARD } from "@/lib/styles";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { formatSom } from "@/lib/format";
+import { bonusBalances, bonusLabel } from "@/lib/bonus";
 import { financeSummary, type Contract1C } from "@/lib/payments";
 import { cn } from "@/lib/utils";
 
@@ -63,7 +64,7 @@ export function FinancialStatistics({ data }: FinancialStatisticsProps) {
 					muted={summary.overdue <= 0}
 				/>
 				<Tile icon="/icons/contract.webp" label="Faol shartnomalar" value={`${summary.activeCount} ta`} />
-				<Tile icon="/icons/bonus.webp" label="Bonuslar" value={`${formatSom(data?.bonusOstatok ?? 0)} so'm`} />
+				<Tile icon="/icons/bonus.webp" label="Keshbek" value={bonusLabel(bonusBalances(data).cashback)} />
 			</div>
 		</>
 	);
