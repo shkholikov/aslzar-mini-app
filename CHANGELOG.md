@@ -10,6 +10,14 @@ Every committed or deployed change bumps that version and adds an entry here.
 
 ## [Unreleased]
 
+## [2.26.0] - 2026-12-21
+
+### Changed
+
+- Mini App home header: the avatar sits in the centre with the greeting, name and a "Gold daraja" level pill under it, no card around it. Below it one glass panel shows Shartnoma, Keshbek and Referal bonus in three columns split by thin lines, with "so'm" on its own line so large amounts fit. This replaces the header card and the 2×2 grid of four cards.
+- The Daraja card is gone; the level now shows as the pill under the name on both home and profile.
+- Home greets the customer by full name from 1C (surname and first name, e.g. "Muratova Feruza"), the same name as on the profile page; Telegram's name stays the fallback for non-customers. 1C names in capitals are shown in normal case on both pages.
+
 ## [2.25.0] - 2026-12-20
 
 ### Added
