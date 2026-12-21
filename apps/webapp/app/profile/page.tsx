@@ -6,7 +6,7 @@ import { Link } from "@/components/common/link";
 import { RegisterPromptCard } from "@/components/common/register-prompt-card";
 import { UserLoadError } from "@/components/common/user-load-error";
 import { BonusCard } from "@/components/common/bonus-card";
-import { ProfileStats } from "@/components/common/profile";
+import { LevelChip, ProfileStats, customerName } from "@/components/common/profile";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUser } from "@/hooks/useUser";
 import { useTelegram } from "@/hooks/useTelegram";
@@ -76,9 +76,7 @@ function ProfileHero({ data, loading }: { data: any | null; loading: boolean }) 
 	const uroven: string | null = data?.bonusInfo?.uroven ?? null;
 
 	// 1C name first: it is the customer's legal name. Telegram's is the fallback for non-customers.
-	const fullName = data
-		? [data.familiya, data.imya].filter(Boolean).join(" ")
-		: [tgUser?.first_name, tgUser?.last_name].filter(Boolean).join(" ");
+	const fullName = customerName(data, tgUser);
 	// Same source as the title, so "Aliyev Vali" never sits over a "J" from the Telegram name.
 	const initials = fullName
 		.split(/\s+/)
@@ -102,11 +100,16 @@ function ProfileHero({ data, loading }: { data: any | null; loading: boolean }) 
 				</AvatarFallback>
 			</Avatar>
 
-			<h1 className="mt-2 flex items-center gap-1.5 text-2xl font-bold leading-tight">
-				<span>{fullName || "Mehmon"}</span>
-				{data && <BadgeCheckIcon aria-label="Tasdiqlangan mijoz" className="size-6 shrink-0 fill-blue-500 text-white" />}
+			{/* Badge inline, so on a long name that wraps it follows the last word instead of standing apart. */}
+			<h1 className="mt-2 max-w-full text-2xl font-bold leading-tight text-balance break-words">
+				{fullName || "Mehmon"}
+				{data && (
+					<BadgeCheckIcon aria-label="Tasdiqlangan mijoz" className="ml-1.5 inline-block size-6 align-[-4px] fill-blue-500 text-white" />
+				)}
 			</h1>
 
+			{/* The level used to be a stat card; it now sits under the name, as on the home screen. */}
+			{uroven && <LevelChip level={uroven} />}
 			{!loading && !data && <span className="text-sm text-muted-foreground">ASLZAR mijozi emas</span>}
 		</div>
 	);
